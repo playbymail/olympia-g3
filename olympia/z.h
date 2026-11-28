@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <ctype.h>
 #include <fcntl.h>
 
 /* BUGFIX (modernization): use varargs and forward declarations */
@@ -24,10 +25,15 @@
 
 #define	abs(n)		((n) < 0 ? ((n) * -1) : (n))
 
+#undef isalpha
 #define	isalpha(c)	(((c)>='a' && (c)<='z') || ((c)>='A' && (c)<='Z'))
+
+#undef isdigit
 #define	isdigit(c)	((c) >= '0' && (c) <= '9')
+
 #define	iswhite(c)	((c) == ' ' || (c) == '\t')
 
+#undef tolower
 #if 1
 #define	tolower(c)	(lower_array[c])
 extern char lower_array[];
@@ -35,6 +41,7 @@ extern char lower_array[];
 #define	tolower(c)	(((c) >= 'A' && (c) <= 'Z') ? ((c) - 'A' + 'a') : (c))
 #endif
 
+#undef toupper
 #define	toupper(c)	(((c) >= 'a' && (c) <= 'z') ? ((c) - 'a' + 'A') : (c))
 
 extern char *str_save(char *);
